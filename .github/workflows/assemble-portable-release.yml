@@ -1,0 +1,36 @@
+name: Assemble portable release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release tag, for example v1.0.42
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and assemble verified ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          asset="WeChatStoreWorkbench-${RELEASE_TAG}-portable.zip"
+          mkdir parts
+          gh release download "$RELEASE_TAG" --dir parts --pattern "$asset.part??" --pattern "$asset.sha256"
+          cd parts
+          shopt -s nullglob
+          chunks=("$asset".part??)
+          (( ${#chunks[@]} > 0 ))
+          cat "${chunks[@]}" > "$asset"
+          sha256sum --check "$asset.sha256"
+          gh release upload "$RELEASE_TAG" "$asset"
