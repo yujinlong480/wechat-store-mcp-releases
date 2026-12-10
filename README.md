@@ -10,21 +10,21 @@
 
 每个正式 Release 包含：
 
-- `WeChatStoreWorkbench-v1.0.42-portable.zip`
-- `WeChatStoreWorkbench-v1.0.42-portable.zip.sha256`
+- `WeChatStoreWorkbench-v1.0.44-portable.zip`
+- `WeChatStoreWorkbench-v1.0.44-portable.zip.sha256`
 
 ## 便携版使用
 
 1. 下载 ZIP 和对应的 `.sha256` 文件。
 2. 校验 ZIP 的 SHA-256。
 3. 将 ZIP **完整解压**到可写目录，不要直接在压缩包内运行。
-4. 双击解压目录中的 `WeChatStoreWorkbench-v1.0.42.exe`。
+4. 双击解压目录中的 `WeChatStoreWorkbench-v1.0.44.exe`。
 5. 不要只复制 EXE；`runtime` 目录包含视频处理和自定义方案所需组件。
 6. 首次运行会在 EXE 同目录创建 `data`，店铺采集数据保存在本机；跟品管理使用共享后台保存账号、素材关系和数据快照。
 
 ```text
-WeChatStoreWorkbench-v1.0.42-portable/
-  WeChatStoreWorkbench-v1.0.42.exe
+WeChatStoreWorkbench-v1.0.44-portable/
+  WeChatStoreWorkbench-v1.0.44.exe
   使用说明.txt
   LICENSE
   第三方组件许可说明.txt
@@ -45,7 +45,7 @@ WeChatStoreWorkbench-v1.0.42-portable/
 ## 校验下载文件
 
 ```powershell
-$zip = '.\WeChatStoreWorkbench-v1.0.42-portable.zip'
+$zip = '.\WeChatStoreWorkbench-v1.0.44-portable.zip'
 (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 Get-Content -LiteralPath "$zip.sha256"
 ```
